@@ -63,13 +63,15 @@ final class PasswordRequirementTest extends TestCase
     #[Test]
     public function acceptsAPasswordThatMeetsEveryRule(): void
     {
-        $validator = new PasswordRequirement(options: [
-            'length'  => 8,
-            'upper'   => 1,
-            'lower'   => 1,
-            'digit'   => 1,
-            'special' => 1,
-        ]);
+        $validator = new PasswordRequirement(
+            options: [
+                'length'  => 8,
+                'upper'   => 1,
+                'lower'   => 1,
+                'digit'   => 1,
+                'special' => 1,
+            ],
+        );
 
         self::assertTrue($validator->isValid('Passw0rd!'));
         self::assertSame([], $validator->getMessages());
@@ -78,7 +80,9 @@ final class PasswordRequirementTest extends TestCase
     #[Test]
     public function castsANonStringValueToAString(): void
     {
-        $validator = new PasswordRequirement(options: ['length' => 3, 'digit' => 3]);
+        $validator = new PasswordRequirement(
+            options: ['length' => 3, 'digit' => 3],
+        );
 
         self::assertTrue($validator->isValid(123));
         self::assertFalse($validator->isValid(12));
@@ -88,7 +92,9 @@ final class PasswordRequirementTest extends TestCase
     #[Test]
     public function castsStringOptionValuesToIntegers(): void
     {
-        $validator = new PasswordRequirement(options: ['length' => '4']);
+        $validator = new PasswordRequirement(
+            options: ['length' => '4'],
+        );
 
         self::assertTrue($validator->isValid('abcd'));
         self::assertFalse($validator->isValid('abc'));
@@ -97,7 +103,9 @@ final class PasswordRequirementTest extends TestCase
     #[Test]
     public function countsMultibyteCharactersAsCharacters(): void
     {
-        $validator = new PasswordRequirement(options: ['length' => 4]);
+        $validator = new PasswordRequirement(
+            options: ['length' => 4],
+        );
 
         self::assertTrue($validator->isValid('éàçü'));
         self::assertSame([], $validator->getMessages());
@@ -113,7 +121,9 @@ final class PasswordRequirementTest extends TestCase
     #[DataProvider('configuredRuleProvider')]
     public function enforcesOnlyTheConfiguredRule(array $options, string $rejected, string $accepted): void
     {
-        $validator = new PasswordRequirement(options: $options);
+        $validator = new PasswordRequirement(
+            options: $options,
+        );
 
         self::assertFalse($validator->isValid($rejected));
         self::assertCount(1, $validator->getMessages());
@@ -134,12 +144,14 @@ final class PasswordRequirementTest extends TestCase
     #[Test]
     public function passesMessageOverridesOnToTheBaseValidator(): void
     {
-        $validator = new PasswordRequirement(options: [
-            'length'   => 8,
-            'messages' => [
-                PasswordRequirement::INVALID_LENGTH_COUNT => 'That password is too short.',
+        $validator = new PasswordRequirement(
+            options: [
+                'length'   => 8,
+                'messages' => [
+                    PasswordRequirement::INVALID_LENGTH_COUNT => 'That password is too short.',
+                ],
             ],
-        ]);
+        );
 
         self::assertFalse($validator->isValid('abc'));
         self::assertSame(
@@ -151,13 +163,15 @@ final class PasswordRequirementTest extends TestCase
     #[Test]
     public function reportsEveryFailedRuleWithItsOwnPlaceholderValue(): void
     {
-        $validator = new PasswordRequirement(options: [
-            'length'  => 8,
-            'upper'   => 2,
-            'lower'   => 3,
-            'digit'   => 4,
-            'special' => 5,
-        ]);
+        $validator = new PasswordRequirement(
+            options: [
+                'length'  => 8,
+                'upper'   => 2,
+                'lower'   => 3,
+                'digit'   => 4,
+                'special' => 5,
+            ],
+        );
 
         self::assertFalse($validator->isValid(''));
 
@@ -176,7 +190,9 @@ final class PasswordRequirementTest extends TestCase
     #[Test]
     public function requiresExactlyTheConfiguredNumberOfMatches(): void
     {
-        $validator = new PasswordRequirement(options: ['upper' => 3]);
+        $validator = new PasswordRequirement(
+            options: ['upper' => 3],
+        );
 
         self::assertTrue($validator->isValid('ABC'));
         self::assertFalse($validator->isValid('AB'));

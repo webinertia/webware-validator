@@ -115,7 +115,9 @@ final class PasswordRequirement extends AbstractValidator
          */
         $abstractOptions = $options;
 
-        parent::__construct(options: $abstractOptions);
+        parent::__construct(
+            options: $abstractOptions,
+        );
     }
 
     /**
@@ -135,10 +137,14 @@ final class PasswordRequirement extends AbstractValidator
 
         $this->setValue($password);
 
-        $failedRules = $this->failedRules(password: $password);
+        $failedRules = $this->failedRules(
+            password: $password,
+        );
 
         foreach ($failedRules as $messageKey) {
-            $this->error(messageKey: $messageKey);
+            $this->error(
+                messageKey: $messageKey,
+            );
         }
 
         return [] === $failedRules;
@@ -185,7 +191,11 @@ final class PasswordRequirement extends AbstractValidator
 
         $failedRules = [];
 
-        if (mb_strlen(string: $password) < $this->length) {
+        if (
+            mb_strlen(
+                string: $password,
+            ) < $this->length
+        ) {
             $failedRules[] = self::INVALID_LENGTH_COUNT;
         }
 

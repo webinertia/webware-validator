@@ -38,14 +38,22 @@ final class PasswordRequirementFactory
         ?array $options = null,
     ): PasswordRequirement {
         /** @var array<string, mixed> $config */
-        $config = $container->has(id: 'config') ? $container->get(id: 'config') : [];
+        $config = $container->has(
+            id: 'config',
+        )
+            ? $container->get(
+                id: 'config',
+            )
+            : [];
 
         /** @var array<string, mixed> $configured */
         $configured = $config[$requestedName] ?? [];
 
-        return new PasswordRequirement(options: [
-            ...$configured,
-            ...($options ?? []),
-        ]);
+        return new PasswordRequirement(
+            options: [
+                ...$configured,
+                ...($options ?? []),
+            ],
+        );
     }
 }
